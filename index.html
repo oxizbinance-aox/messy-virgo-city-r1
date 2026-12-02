@@ -643,8 +643,9 @@ function drawPlayer(full){const p=G.p;if(!p||!SPR.messy_torso)return;if(p.hp<=0&
  const sw=p.moving?Math.sin(ph):0,fL=foot(sw),fR=foot(-sw);
  const fc=p.face||'front',lkL=fc==='back'?'messy_leg_back_l':fc==='side'?'messy_leg_side_far':'messy_leg_l',lkR=fc==='back'?'messy_leg_back_r':fc==='side'?'messy_leg_side':'messy_leg_r',hpL=fc==='side'?[23,RIG.hipL[1]]:RIG.hipL,hpR=fc==='side'?[27,RIG.hipL[1]]:RIG.hipR;
  const eS=x=>{const s=Math.sin(x);return s*(3-s*s)/2};
- const swR=p.moving?.15+.85*eS(ph):.15,swL=p.moving?.15+.85*eS(ph+Math.PI):.15;
- const bnR=p.moving?.05+.40*(.5+.5*eS(ph-.5)):.12,bnL=p.moving?.05+.40*(.5+.5*eS(ph+Math.PI-.5)):.12;
+ const AK=0.5; // v7 arm-swing scale: blazer still, arms swing subtly
+ const swR=p.moving?.15+.85*AK*eS(ph):.15,swL=p.moving?.15+.85*AK*eS(ph+Math.PI):.15;
+ const bnR=p.moving?.05+.40*AK*(.5+.5*eS(ph-.5)):.12,bnL=p.moving?.05+.40*AK*(.5+.5*eS(ph+Math.PI-.5)):.12;
  const armFB=(up,fo,sh,el,wr,s,bn,sg,o)=>{const th=.32*s,aU=sg*.05*s,aF=aU+sg*bn;limb2(up,fo,sh,el,wr,aU,aF,Math.cos(th),Math.cos(th*.8+bn*.7),o)};
  const armS=o=>{const s=swR,aU=-.30*s,aF=aU-bnR;limb2('messy_arm_side_up','messy_arm_side_fo',RIG.shS,RIG.elS,RIG.wrS,aU,aF,1,1,o)};
  const armF=o=>{if(fc==='back'){armFB('messy_arm_back_l_up','messy_arm_back_l_fo',RIG.shBL,RIG.elBL,RIG.wrBL,swL,bnL,-1,o);armFB('messy_arm_back_r_up','messy_arm_back_r_fo',RIG.shBR,RIG.elBR,RIG.wrBR,swR,bnR,1,o)}else{armFB('messy_arm_front_l_up','messy_arm_front_l_fo',RIG.shFL,RIG.elFL,RIG.wrFL,swR,bnR,-1,o);armFB('messy_arm_front_r_up','messy_arm_front_r_fo',RIG.shFR,RIG.elFR,RIG.wrFR,swL,bnL,1,o)}};
